@@ -47,6 +47,15 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Install NASM
+      run: |
+        if [[ "$RUNNER_OS" == "Linux" ]]; then
+          sudo apt-get update && sudo apt-get install -y nasm
+        else
+          choco install nasm -y
+        fi
+      shell: bash
+
     - name: Set reusable strings
       # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
       id: strings
