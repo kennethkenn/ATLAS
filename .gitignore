@@ -1,0 +1,32 @@
+# Build output
+build/
+examples/build/
+examples/*/build/
+*.o
+*.obj
+*.elf
+*.efi
+*.bin
+*.img
+*.iso
+*.map
+
+# Local toolchains and archives
+mingw-w64/
+mingw-w64.7z
+x86_64-elf-tools/
+x86_64-elf-tools.zip
+
+# Editor / OS
+.vscode/
+.idea/
+*.pro.user
+.DS_Store
+Thumbs.db
+
+# Local runtime artifacts
+*.log
+*.swp
+serial*.txt
+log.txt
+qemu.log
