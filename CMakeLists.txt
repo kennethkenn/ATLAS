@@ -126,13 +126,21 @@ add_custom_command(
 # --- Example Kernels ---
 set(EX_KERNEL_SRC ${CMAKE_SOURCE_DIR}/examples/kernel/main.c)
 set(EX_MEMTEST_SRC ${CMAKE_SOURCE_DIR}/examples/memtest/main.c)
+set(EX_VGADEMO_SRC ${CMAKE_SOURCE_DIR}/examples/vgademo/main.c)
+set(EX_TERMINAL_SRC ${CMAKE_SOURCE_DIR}/examples/terminal/main.c)
+set(EX_CPUDEMO_SRC ${CMAKE_SOURCE_DIR}/examples/cpudemo/main.c)
+set(EX_UTIL_SRC ${CMAKE_SOURCE_DIR}/examples/utilities/main.c)
 set(EX_KERNEL_BIN ${CMAKE_BINARY_DIR}/KERNEL.BIN)
 set(EX_MEMTEST_BIN ${CMAKE_BINARY_DIR}/MEMTEST.BIN)
+set(EX_VGADEMO_BIN ${CMAKE_BINARY_DIR}/VGADEMO.BIN)
+set(EX_TERMINAL_BIN ${CMAKE_BINARY_DIR}/TERMINAL.BIN)
+set(EX_CPUDEMO_BIN ${CMAKE_BINARY_DIR}/CPUDEMO.BIN)
+set(EX_UTIL_BIN ${CMAKE_BINARY_DIR}/UTIL.BIN)
 
 add_custom_command(
     OUTPUT ${EX_KERNEL_BIN}
     COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_KERNEL_SRC} -o ${CMAKE_BINARY_DIR}/ex_kernel.o
-    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -Ttext 0x100000 --oformat binary -o ${EX_KERNEL_BIN} ${CMAKE_BINARY_DIR}/ex_kernel.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_KERNEL_BIN} ${CMAKE_BINARY_DIR}/ex_kernel.o
     DEPENDS ${EX_KERNEL_SRC}
     COMMENT "Building Example Kernel -> ${EX_KERNEL_BIN}"
 )
@@ -140,9 +148,41 @@ add_custom_command(
 add_custom_command(
     OUTPUT ${EX_MEMTEST_BIN}
     COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_MEMTEST_SRC} -o ${CMAKE_BINARY_DIR}/ex_memtest.o
-    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -Ttext 0x100000 --oformat binary -o ${EX_MEMTEST_BIN} ${CMAKE_BINARY_DIR}/ex_memtest.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_MEMTEST_BIN} ${CMAKE_BINARY_DIR}/ex_memtest.o
     DEPENDS ${EX_MEMTEST_SRC}
     COMMENT "Building Memory Test Example -> ${EX_MEMTEST_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_VGADEMO_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_VGADEMO_SRC} -o ${CMAKE_BINARY_DIR}/ex_vgademo.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_VGADEMO_BIN} ${CMAKE_BINARY_DIR}/ex_vgademo.o
+    DEPENDS ${EX_VGADEMO_SRC}
+    COMMENT "Building VGA Demo Example -> ${EX_VGADEMO_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_TERMINAL_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_TERMINAL_SRC} -o ${CMAKE_BINARY_DIR}/ex_terminal.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_TERMINAL_BIN} ${CMAKE_BINARY_DIR}/ex_terminal.o
+    DEPENDS ${EX_TERMINAL_SRC}
+    COMMENT "Building Terminal Example -> ${EX_TERMINAL_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_CPUDEMO_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_CPUDEMO_SRC} -o ${CMAKE_BINARY_DIR}/ex_cpudemo.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_CPUDEMO_BIN} ${CMAKE_BINARY_DIR}/ex_cpudemo.o
+    DEPENDS ${EX_CPUDEMO_SRC}
+    COMMENT "Building CPU Demo Example -> ${EX_CPUDEMO_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_UTIL_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -m32 -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_UTIL_SRC} -o ${CMAKE_BINARY_DIR}/ex_util.o
+    COMMAND ${X86_64_ELF_BIN}ld -m elf_i386 -e _start -Ttext 0x100000 --oformat binary -o ${EX_UTIL_BIN} ${CMAKE_BINARY_DIR}/ex_util.o
+    DEPENDS ${EX_UTIL_SRC}
+    COMMENT "Building Utilities Example -> ${EX_UTIL_BIN}"
 )
 
 # --- Example Kernels (64-bit) ---
@@ -150,13 +190,25 @@ set(EX_KERNEL64_SRC ${CMAKE_SOURCE_DIR}/examples/kernel/main64.c)
 
 set(EX_MEMTEST64_SRC ${CMAKE_SOURCE_DIR}/examples/memtest/main64.c)
 
+set(EX_VGADEMO64_SRC ${CMAKE_SOURCE_DIR}/examples/vgademo/main64.c)
+
+set(EX_TERMINAL64_SRC ${CMAKE_SOURCE_DIR}/examples/terminal/main64.c)
+
+set(EX_CPUDEMO64_SRC ${CMAKE_SOURCE_DIR}/examples/cpudemo/main64.c)
+
+set(EX_UTIL64_SRC ${CMAKE_SOURCE_DIR}/examples/utilities/main64.c)
+
 set(EX_KERNEL64_BIN ${CMAKE_BINARY_DIR}/KERN64.BIN)
 set(EX_MEMTEST64_BIN ${CMAKE_BINARY_DIR}/TEST64.BIN)
+set(EX_VGADEMO64_BIN ${CMAKE_BINARY_DIR}/VGADEMO64.BIN)
+set(EX_TERMINAL64_BIN ${CMAKE_BINARY_DIR}/TERMINAL64.BIN)
+set(EX_CPUDEMO64_BIN ${CMAKE_BINARY_DIR}/CPUDEMO64.BIN)
+set(EX_UTIL64_BIN ${CMAKE_BINARY_DIR}/UTIL64.BIN)
 
 add_custom_command(
     OUTPUT ${EX_KERNEL64_BIN}
     COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_KERNEL64_SRC} -o ${CMAKE_BINARY_DIR}/ex_kernel64.o
-    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -Ttext 0x200000 --oformat binary -o ${EX_KERNEL64_BIN} ${CMAKE_BINARY_DIR}/ex_kernel64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_KERNEL64_BIN} ${CMAKE_BINARY_DIR}/ex_kernel64.o
     DEPENDS ${EX_KERNEL64_SRC}
     COMMENT "Building 64-bit Example Kernel -> ${EX_KERNEL64_BIN}"
 )
@@ -164,9 +216,41 @@ add_custom_command(
 add_custom_command(
     OUTPUT ${EX_MEMTEST64_BIN}
     COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_MEMTEST64_SRC} -o ${CMAKE_BINARY_DIR}/ex_memtest64.o
-    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -Ttext 0x200000 --oformat binary -o ${EX_MEMTEST64_BIN} ${CMAKE_BINARY_DIR}/ex_memtest64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_MEMTEST64_BIN} ${CMAKE_BINARY_DIR}/ex_memtest64.o
     DEPENDS ${EX_MEMTEST64_SRC}
     COMMENT "Building 64-bit Memory Test Example -> ${EX_MEMTEST64_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_VGADEMO64_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_VGADEMO64_SRC} -o ${CMAKE_BINARY_DIR}/ex_vgademo64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_VGADEMO64_BIN} ${CMAKE_BINARY_DIR}/ex_vgademo64.o
+    DEPENDS ${EX_VGADEMO64_SRC}
+    COMMENT "Building 64-bit VGA Demo Example -> ${EX_VGADEMO64_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_TERMINAL64_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_TERMINAL64_SRC} -o ${CMAKE_BINARY_DIR}/ex_terminal64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_TERMINAL64_BIN} ${CMAKE_BINARY_DIR}/ex_terminal64.o
+    DEPENDS ${EX_TERMINAL64_SRC}
+    COMMENT "Building 64-bit Terminal Example -> ${EX_TERMINAL64_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_CPUDEMO64_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_CPUDEMO64_SRC} -o ${CMAKE_BINARY_DIR}/ex_cpudemo64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_CPUDEMO64_BIN} ${CMAKE_BINARY_DIR}/ex_cpudemo64.o
+    DEPENDS ${EX_CPUDEMO64_SRC}
+    COMMENT "Building 64-bit CPU Demo Example -> ${EX_CPUDEMO64_BIN}"
+)
+
+add_custom_command(
+    OUTPUT ${EX_UTIL64_BIN}
+    COMMAND ${X86_64_ELF_BIN}gcc -ffreestanding -fno-pic -fno-builtin -fno-stack-protector -O0 -c ${EX_UTIL64_SRC} -o ${CMAKE_BINARY_DIR}/ex_util64.o
+    COMMAND ${X86_64_ELF_BIN}ld -nostdlib -e _start -Ttext 0x200000 --oformat binary -o ${EX_UTIL64_BIN} ${CMAKE_BINARY_DIR}/ex_util64.o
+    DEPENDS ${EX_UTIL64_SRC}
+    COMMENT "Building 64-bit Utilities Example -> ${EX_UTIL64_BIN}"
 )
 
 # --- Build UEFI Bootloader ---
@@ -188,9 +272,9 @@ add_custom_command(
 # --- Create disk image ---
 add_custom_command(
     OUTPUT ${DISK_IMG}
-    COMMAND python ${CMAKE_SOURCE_DIR}/scripts/create_disk.py ${DISK_IMG} ${STAGE1_BIN} ${STAGE2_BIN} ${CMAKE_SOURCE_DIR}/config/atlas.cfg KERNEL.BIN ${EX_KERNEL_BIN} MEMTEST.BIN ${EX_MEMTEST_BIN} KERN64.BIN ${EX_KERNEL64_BIN} TEST64.BIN ${EX_MEMTEST64_BIN} EFI/BOOT/BOOTX64.EFI ${EFI_MAIN_BIN}
+    COMMAND python ${CMAKE_SOURCE_DIR}/scripts/create_disk.py ${DISK_IMG} ${STAGE1_BIN} ${STAGE2_BIN} ${CMAKE_SOURCE_DIR}/config/atlas.cfg KERNEL.BIN ${EX_KERNEL_BIN} MEMTEST.BIN ${EX_MEMTEST_BIN} VGADEMO.BIN ${EX_VGADEMO_BIN} TERMINAL.BIN ${EX_TERMINAL_BIN} CPUDEMO.BIN ${EX_CPUDEMO_BIN} UTIL.BIN ${EX_UTIL_BIN} KERN64.BIN ${EX_KERNEL64_BIN} TEST64.BIN ${EX_MEMTEST64_BIN} VGADEMO64.BIN ${EX_VGADEMO64_BIN} TERMINAL64.BIN ${EX_TERMINAL64_BIN} CPUDEMO64.BIN ${EX_CPUDEMO64_BIN} UTIL64.BIN ${EX_UTIL64_BIN} EFI/BOOT/BOOTX64.EFI ${EFI_MAIN_BIN}
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-    DEPENDS ${STAGE1_BIN} ${STAGE2_BIN} ${CMAKE_SOURCE_DIR}/scripts/create_disk.py ${CMAKE_SOURCE_DIR}/config/atlas.cfg ${EX_KERNEL_BIN} ${EX_MEMTEST_BIN} ${EX_KERNEL64_BIN} ${EX_MEMTEST64_BIN} ${EFI_MAIN_BIN}
+    DEPENDS ${STAGE1_BIN} ${STAGE2_BIN} ${CMAKE_SOURCE_DIR}/scripts/create_disk.py ${CMAKE_SOURCE_DIR}/config/atlas.cfg ${EX_KERNEL_BIN} ${EX_MEMTEST_BIN} ${EX_VGADEMO_BIN} ${EX_TERMINAL_BIN} ${EX_CPUDEMO_BIN} ${EX_UTIL_BIN} ${EX_KERNEL64_BIN} ${EX_MEMTEST64_BIN} ${EX_VGADEMO64_BIN} ${EX_TERMINAL64_BIN} ${EX_CPUDEMO64_BIN} ${EX_UTIL64_BIN} ${EFI_MAIN_BIN}
     COMMENT "Building hybrid BIOS/UEFI bootable disk image -> ${DISK_IMG}"
 )
 
